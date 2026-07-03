@@ -1,11 +1,14 @@
 import bcrypt from "bcrypt";
+import { appConfig } from "../../../config/config.service.js"
 
-export const generateHash = async ({ plainText = "", salt = process.env.SALT_ROUND } = {}) => {
-    const saltRounds = parseInt(salt) || 10; // Default to 10 if salt is invalid
+export const generateHash = async ({ plainText = "", salt = appConfig.salt } = {}) => {
+	console.log(salt);
+	
+    const saltRounds = parseInt(salt) || 8; // Default to 10 if salt is invalid
     return await bcrypt.hash(plainText, saltRounds);
 };
 
 export const compareHash = async ({ plainText, hashed }) => {
-    if (!plainText || !hashed) return false; // Prevent bcrypt errors
+    console.log(plainText, hashed);
     return await bcrypt.compare(plainText, hashed);
 };

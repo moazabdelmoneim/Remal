@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken'
-import userModel from '../../DB/models/user.model.js'
+import userModel from '../../DB/models/admin.model.js'
+import  {appConfig}  from '../../../config/config.service.js'
 import * as dbService from '../../DB/db.service.js'
 
 export const tokenTypes = {
@@ -11,11 +12,11 @@ export const userRoles = {
     admin: 'admin'
 }
 
-export const generateToken = ({ payload = "", signature = process.env.USER_TOKEN_SIGNATURE, options = {} } = {}) => {
+export const generateToken = ({ payload = "", signature = appConfig.tokenSignature, options = {} } = {}) => {
     const token = jwt.sign(payload, signature, options)
     return token
 }
-export const verifyToken = ({ token = "", signature = process.env.USER_TOKEN_SIGNATURE } = {}) => {
+export const verifyToken = ({ token = "", signature = appConfig.tokenSignature } = {}) => {
     try {
         const decoded = jwt.verify(token, signature); 
         return decoded;
@@ -29,7 +30,7 @@ export const decodeToken = async ({ authorization = "", tokenType = tokenTypes.a
         return next(new Error('Missing token', { cause: 401 }))
     }
 
-    const decoded = verifyToken({ token, signature: tokenType === tokenTypes.access ? accessSignature : refreshSignature });
+    const decoded = verifyToken({ token:authorization, signature: appConfig.tokenSignature });
     
     if (!decoded?.id) {
     return next(new Error('Invalid token payload', { cause: 401 }))

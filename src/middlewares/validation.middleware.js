@@ -17,7 +17,7 @@ const fileObject = {
 }
 
 export const generalFields = {
-    userName: joi.string().alphanum().case('upper').min(2).max(20).messages({
+    userName: joi.string().min(2).max(20).messages({
         'string.min': 'the minimum length of the name is 2',
         'string.empty': 'the name field cannot be empty ',
         'any.required': 'the name field is required'
